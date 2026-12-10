@@ -1,0 +1,15 @@
+// [2단계] TypeScript 검사 규칙. (이 파일은 JSON이지만 주석을 쓸 수 있다)
+{
+  "compilerOptions": {
+    "target": "ES2022", // 사용할 JavaScript 버전
+    "lib": ["ES2022", "DOM", "DOM.Iterable"], // document, fetch 같은 브라우저 기능의 타입을 포함
+    "module": "ESNext", // import / export 문법 사용
+    "moduleResolution": "bundler", // Vite 방식으로 파일을 찾는다. './App'처럼 확장자를 생략할 수 있다.
+    "jsx": "react-jsx", // .tsx 파일의 JSX를 React 방식으로 해석
+    "strict": true, // 엄격한 검사. null일 수 있는 값을 확인 없이 쓰면 오류로 알려 준다.
+    "noEmit": true, // 검사만 하고 파일은 만들지 않는다. 변환은 Vite가 맡는다.
+    "skipLibCheck": true, // 설치한 패키지의 타입 파일은 검사하지 않아 속도가 빨라진다.
+    "types": ["vite/client"] // CSS 파일 import처럼 Vite가 제공하는 기능의 타입
+  },
+  "include": ["src", "vite.config.ts"] // 검사할 대상
+}

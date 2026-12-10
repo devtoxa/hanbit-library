@@ -1,0 +1,16 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    # MySQL 아이디와 비밀번호는 db.properties에 적는다. (backend 폴더 또는 그 위 폴더에서 실행)
+    import: "optional:file:./db.properties,optional:file:./backend/db.properties"
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost:3306}/hanbit_library?createDatabaseIfNotExist=true
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false # 요청이 끝날 때까지 DB 연결을 유지하지 않음(권장설정)
+
+chatbot:
+  url: http://127.0.0.1:8001

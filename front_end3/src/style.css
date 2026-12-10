@@ -1,0 +1,87 @@
+/* [10단계] 화면 꾸미기
+   색에 이름을 붙여 두고 var(--green)처럼 쓴다. 여기서 값을 바꾸면 화면 전체에 적용된다. */
+:root {
+  --ink: #1d2b28; /* 기본 글자 */
+  --muted: #5b6b67; /* 덜 중요한 글자 */
+  --line: #d5dedb; /* 테두리와 구분선 */
+  --page: #f3f6f5; /* 페이지 배경 */
+  --green: #17614f; /* 대표 색: 주요 버튼, 링크 */
+  --red: #b3261e; /* 연체와 오류 */
+  font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  line-height: 1.55;
+  word-break: keep-all; /* 한글 단어가 중간에서 끊기지 않게 한다 */
+  overflow-wrap: anywhere; /* 아주 긴 단어는 끊어서 화면을 벗어나지 않게 한다 */
+}
+/* 기본 정리: 너비에 안쪽 여백과 테두리를 포함하고, 브라우저가 넣는 여백을 없앤다. */
+* { box-sizing: border-box; }
+body, h1, h2, p, ul { margin: 0; padding: 0; }
+h1 { font-size: 1.35rem; }
+h2 { font-size: 1.1rem; margin-bottom: 0.6rem; }
+
+/* 맨 위 막대: 이름은 왼쪽, 로그인은 오른쪽. 넓은 화면에서도 내용은 1120px 안에 맞춘다. */
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.9rem max(1.25rem, calc((100% - 1120px) / 2));
+  background: #fff; border-bottom: 1px solid var(--line);
+}
+.account { display: flex; align-items: center; gap: 0.8rem; }
+/* 본문: 왼쪽(목록)은 남는 너비를 모두 쓰고, 오른쪽(안내 도우미)은 370px로 고정한다. */
+main {
+  display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 2.5rem; align-items: start;
+  max-width: 1120px; margin: 0 auto; padding: 1.25rem; box-sizing: content-box;
+}
+section { margin-bottom: 2rem; }
+
+/* 버튼과 입력칸의 공통 모양. primary는 주요 버튼, link는 글자처럼 보이는 버튼이다. */
+button, input, select { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 0.45rem 0.85rem; background: #fff; }
+button { cursor: pointer; white-space: nowrap; }
+button:hover:not(:disabled) { border-color: var(--green); }
+button:disabled { cursor: default; opacity: 0.5; }
+button.primary { background: var(--green); border-color: var(--green); color: #fff; }
+button.link { border: 0; padding: 0.3rem 0; background: none; color: var(--green); text-decoration: underline; }
+input { width: 100%; min-width: 0; }
+/* 키보드(Tab)로 이동할 때 현재 위치를 테두리로 보여 준다. */
+:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+/* 글자 종류: muted는 보조 설명, late는 연체와 오류, notice는 안내 문장 */
+.muted, small { color: var(--muted); font-size: 0.9rem; }
+.late { color: var(--red); font-size: 0.9rem; }
+.notice { min-height: 1.55rem; margin-bottom: 0.6rem; color: var(--green); }
+/* 입력칸과 버튼을 한 줄에 놓는다. 도서 검색과 질문 입력이 함께 쓴다. */
+.search { display: flex; gap: 0.5rem; }
+
+/* 목록: 내 대여와 도서 목록이 함께 쓴다. 책 정보는 왼쪽, 버튼은 오른쪽 */
+.rows { list-style: none; }
+.rows li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+.rows li div { display: flex; flex-direction: column; }
+
+/* 안내 도우미: 화면을 내려도 따라오고(sticky), 대화 영역(.log)만 따로 스크롤된다. */
+.chat {
+  position: sticky; top: 1.25rem; display: flex; flex-direction: column;
+  height: min(640px, calc(100vh - 2.5rem)); padding: 1rem;
+  background: #fff; border: 1px solid var(--line); border-radius: 10px;
+}
+.chat-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; }
+.chat-head h2 { margin: 0; }
+.log { flex: 1; overflow-y: auto; margin-bottom: 0.8rem; }
+.examples { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+.examples button { white-space: normal; text-align: left; }
+.turn { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.2rem; }
+.question { align-self: flex-end; max-width: 85%; padding: 0.45rem 0.8rem; background: #dfece8; border-radius: 10px; }
+.answer { white-space: pre-wrap; } /* 답변의 줄바꿈을 그대로 보여 준다 */
+.sources { color: var(--muted); font-size: 0.8rem; }
+
+/* 로그인 창. ::backdrop은 창 뒤의 어두운 배경이다. */
+dialog { width: min(360px, calc(100vw - 2rem)); padding: 1.5rem; border: 0; border-radius: 10px; color: inherit; }
+dialog::backdrop { background: rgb(20 35 31 / 45%); }
+dialog form, dialog label { display: flex; flex-direction: column; gap: 0.3rem; }
+dialog form { gap: 0.8rem; }
+.dialog-foot { display: flex; justify-content: space-between; }
+
+/* 너비 860px 이하(휴대폰, 태블릿): 두 칸을 한 칸으로 바꿔 안내 도우미를 목록 아래에 놓는다. */
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); gap: 0; box-sizing: border-box; }
+  .chat { position: static; height: 480px; }
+}
